@@ -92,8 +92,8 @@ Yes, Filester is totally free and full-fledged with premium features. You won't 
 
 == Changelog ==
 
-2.1.5
-Dec 23, 2026 – Version 2.1.5
+2.1.6
+Dec 23, 2026 – Version 2.1.6
 – Fixed: Folder tree, toolbar and status bar were hard to read in the Dark Slim theme
 – Fixed: Selected folder name was nearly invisible in the Material theme
 – Fixed: Toolbar icons were not vertically centered
