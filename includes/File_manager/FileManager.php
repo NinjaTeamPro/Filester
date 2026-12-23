@@ -221,37 +221,37 @@ class FileManager
             $selectedTheme = $selectorThemes[$this->userRole]['themesValue'];
 
             //elfinder css
-            wp_enqueue_style('elfinder.jq.css', plugins_url('/lib/jquery/jquery-ui.min.css', __FILE__));
-            wp_enqueue_style('elfinder.full.css', plugins_url('/lib/css/elfinder.min.css', __FILE__));
-            wp_enqueue_style('themes', plugins_url('/lib/css/theme.css', __FILE__));
-            wp_enqueue_style('themes-selector', plugins_url('/lib/themes/' . $selectedTheme . '/css/theme.css', __FILE__));
+            wp_enqueue_style('elfinder.jq.css', plugins_url('/lib/jquery/jquery-ui.min.css', __FILE__), array(), NJT_FS_BN_VERSION);
+            wp_enqueue_style('elfinder.full.css', plugins_url('/lib/css/elfinder.min.css', __FILE__), array(), NJT_FS_BN_VERSION);
+            wp_enqueue_style('themes', plugins_url('/lib/css/theme.css', __FILE__), array(), NJT_FS_BN_VERSION);
+            wp_enqueue_style('themes-selector', plugins_url('/lib/themes/' . $selectedTheme . '/css/theme.css', __FILE__), array(), NJT_FS_BN_VERSION);
         
             //elfinder core
             if(version_compare(get_bloginfo('version'),'5.6', '>=') ){
-                wp_enqueue_script('jquery_min', plugins_url('/lib/jquery/jquery-ui.min.js', __FILE__));
+                wp_enqueue_script('jquery_min', plugins_url('/lib/jquery/jquery-ui.min.js', __FILE__), array(), NJT_FS_BN_VERSION);
             } else {
-                wp_enqueue_script('jquery_min', plugins_url('/lib/jquery/jquery-ui-old.min.js', __FILE__));
+                wp_enqueue_script('jquery_min', plugins_url('/lib/jquery/jquery-ui-old.min.js', __FILE__), array(), NJT_FS_BN_VERSION);
             }          
             
             //elfinder js, toastr JS, css custom
-            wp_register_style('njt_fs_toastr_css',NJT_FS_BN_PLUGIN_URL . 'assets/js/toastr/toastr.min.css');
+            wp_register_style('njt_fs_toastr_css',NJT_FS_BN_PLUGIN_URL . 'assets/js/toastr/toastr.min.css', array(), NJT_FS_BN_VERSION);
             wp_enqueue_style('njt_fs_toastr_css');
             wp_enqueue_script('njt_fs_toastr_js', NJT_FS_BN_PLUGIN_URL . 'assets/js/toastr/toastr.min.js', array('jquery'), NJT_FS_BN_VERSION);
 
-            wp_register_style('file_manager_admin_css',NJT_FS_BN_PLUGIN_URL . 'assets/css/file_manager_admin.css');
+            wp_register_style('file_manager_admin_css',NJT_FS_BN_PLUGIN_URL . 'assets/css/file_manager_admin.css', array(), NJT_FS_BN_VERSION);
             wp_enqueue_style('file_manager_admin_css');
             wp_enqueue_script('file_manager_admin', NJT_FS_BN_PLUGIN_URL . 'assets/js/file_manager_admin.js', array('jquery'), NJT_FS_BN_VERSION, true);
 
             //js load elFinder
-            wp_enqueue_script('njt_fs_elFinder', plugins_url('/lib/js/elfinder.min.js', __FILE__));
+            wp_enqueue_script('njt_fs_elFinder', plugins_url('/lib/js/elfinder.min.js', __FILE__), array(), NJT_FS_BN_VERSION);
 
-            wp_enqueue_script('njt_fs_elfinder_editor', plugins_url('/lib/js/extras/editors.default.js', __FILE__));
+            wp_enqueue_script('njt_fs_elfinder_editor', plugins_url('/lib/js/extras/editors.default.js', __FILE__), array(), NJT_FS_BN_VERSION);
             //js load fm_locale
             if(isset($this->options['njt_fs_file_manager_settings']['fm_locale'])) {
                 $locale = $this->options['njt_fs_file_manager_settings']['fm_locale'];
                 if( !empty($locale) &&  $locale != 'en' && in_array($locale, njt_fs_locales(), true)) {
                     $locale = sanitize_file_name($locale);
-                    wp_enqueue_script( 'njt_fs_fma_lang', plugins_url('lib/js/i18n/elfinder.'.$locale.'.js', __FILE__));
+                    wp_enqueue_script( 'njt_fs_fma_lang', plugins_url('lib/js/i18n/elfinder.'.$locale.'.js', __FILE__), array(), NJT_FS_BN_VERSION);
                 }
             }
 
@@ -578,7 +578,7 @@ class FileManager
             update_option('njt_fs_selector_themes', $selectorThemes);
         }
         $selected_themes = $selectorThemes;
-        $linkThemes = plugins_url('/lib/themes/' . $selected_themes[$this->userRole]['themesValue'] . '/css/theme.css', __FILE__);
+        $linkThemes = plugins_url('/lib/themes/' . $selected_themes[$this->userRole]['themesValue'] . '/css/theme.css?ver=' . NJT_FS_BN_VERSION, __FILE__);
         wp_send_json_success($linkThemes);
         wp_die();
     }
