@@ -92,6 +92,13 @@ Yes, Filester is totally free and full-fledged with premium features. You won't 
 
 == Changelog ==
 
+2.1.5
+Dec 23, 2026 – Version 2.1.5
+– Fixed: Folder tree, toolbar and status bar were hard to read in the Dark Slim theme
+– Fixed: Selected folder name was nearly invisible in the Material theme
+– Fixed: Toolbar icons were not vertically centered
+– Fixed: Plugin settings could be overwritten with old values at the end of a request
+
 2.1.3
 Sep 03, 2026 – Version 2.1.3
 – Security: Fixed a cross-site scripting issue in the bundled elFinder file browser. The window-message (CORS) handler validated the sender's origin with a prefix comparison instead of an exact match, so a page served from a look-alike origin that is a leading string prefix of the site address could inject script into a logged-in administrator's session. The origin check now requires an exact match (backport of the elFinder 2.1.70 fix). Reported by Mutantgun via WPScan.
