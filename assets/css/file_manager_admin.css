@@ -7,6 +7,10 @@
   margin: 0;
   line-height: 1.3;
 }
+/* WP admin forces a 40px min-height on inputs, which stretches the toolbar and leaves its icons off-center */
+.elfinder .elfinder-toolbar .elfinder-button-search input {
+  min-height: 0;
+}
 .elfinder-dialog-edit {
   z-index: 9999 !important;
 }

@@ -3,16 +3,6 @@ defined('ABSPATH') || exit;
 $viewPathLanguage = NJT_FS_BN_PLUGIN_PATH . 'views/pages/html-filemanager-language.php';
 $viewUserRoleRestrictions = NJT_FS_BN_PLUGIN_PATH . 'views/pages/html-filemanager-user-role-restrictions.php';
 global $wp_roles;
-if( isset( $_POST ) && !empty( $_POST ) && !empty($_POST['njt-settings-form-submit'])){
-  if( ! wp_verify_nonce( $_POST['njt-fs-settings-security-token'] ,'njt-fs-settings-security-token')) wp_die();
-
-  $this->options['njt_fs_file_manager_settings']['root_folder_path']  = !empty($_POST['root_folder_path']) ? str_replace("\\\\", "/", trim(sanitize_text_field($_POST['root_folder_path']))) : '';
-  $this->options['njt_fs_file_manager_settings']['enable_htaccess'] =  isset($_POST['enable_htaccess']) ? sanitize_text_field($_POST['enable_htaccess']) : 0;
-  $this->options['njt_fs_file_manager_settings']['enable_trash'] =  isset($_POST['enable_trash']) ? sanitize_text_field($_POST['enable_trash']) : 0;
-  $this->options['njt_fs_file_manager_settings']['upload_max_size'] =  !empty($_POST['upload_max_size']) ? sanitize_text_field(trim($_POST['upload_max_size'])) : 0;
-  $this->options['njt_fs_file_manager_settings']['fm_locale'] = !empty($_POST['fm_locale']) ? sanitize_text_field($_POST['fm_locale']) : 'en';
-  $this->options['njt_fs_file_manager_settings']['list_user_alow_access'] = !empty($_POST['list_user_alow_access']) ? explode(',', sanitize_text_field($_POST['list_user_alow_access'])) : array();
-}
 
 ?>
 <div class="njt-fs-settings njt-fs-file-manager">
