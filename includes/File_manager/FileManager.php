@@ -57,7 +57,6 @@ class FileManager
                 ),
             );
         }
-        register_shutdown_function(array($this, 'saveOptions'));
 
         add_action('init', array($this, 'isAlowUserAccess'));
         if ($this->isAlowUserAccess()) {
@@ -582,18 +581,6 @@ class FileManager
         $linkThemes = plugins_url('/lib/themes/' . $selected_themes[$this->userRole]['themesValue'] . '/css/theme.css', __FILE__);
         wp_send_json_success($linkThemes);
         wp_die();
-    }
-
-    public function saveOptions()
-    {
-        //if(isset($_POST['njt-settings-form-submit'])) {
-           update_option('njt_fs_settings', $this->options);
-            // if($u) {
-            //     $this->f('?page=njt-fs-filemanager-settings&status=1');
-            // } else {
-            //     $this->f('?page=njt-fs-filemanager-settings&status=2');
-            // }
-       // }
     }
 
     public function f($u) {

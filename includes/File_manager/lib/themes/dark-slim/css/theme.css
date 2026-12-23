@@ -406,7 +406,7 @@ input[type="radio"]{
 	padding: 3px;
 	padding-right: 18px;
 	background: #292929;
-	color: #666;
+	color: #999;
 }
 
 /*************************************/
@@ -1069,6 +1069,10 @@ input[type="radio"]{
 }
 .elfinder .elfinder-toolbar .elfinder-buttonset .elfinder-button-icon{
 	float: left;
+	color: #ccc;
+}
+.elfinder .elfinder-toolbar .elfinder-button.ui-state-disabled .elfinder-button-icon{
+	opacity: .55;
 }
 .elfinder-rtl .elfinder-button-menu-item .ui-icon{
 	left: auto;

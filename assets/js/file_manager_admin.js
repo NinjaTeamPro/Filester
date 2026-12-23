@@ -307,6 +307,8 @@ const njtFileManager = {
   fsConnector() {
     jQuery('#njt-fs-file-manager').elfinder({
       url: ajaxurl,
+      // PHP enqueues the CSS. Auto-load would append css/theme.css after the selected theme and override it.
+      cssAutoLoad: false,
       handlers : {
         dblclick : function(event, elfinderInstance) {
           event.preventDefault();
